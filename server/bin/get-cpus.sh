@@ -10,6 +10,11 @@ logDebug() {
     fi
 }
 
+if [ "$(uname -s)" = "Darwin" ]; then
+    /usr/sbin/sysctl -n hw.ncpu
+    exit 0
+fi
+
 if [ -f /sys/fs/cgroup/cgroup.controllers ]; then
     logDebug "cgroup v2 detected."
     if [ -f /sys/fs/cgroup/cpu.max ]; then

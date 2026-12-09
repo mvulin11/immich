@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, Optional } from '@nestjs/common';
 import { debounce } from 'lodash-es';
 import { DateTime } from 'luxon';
+import { existsSync } from 'node:fs';
 import path, { basename } from 'node:path';
 import { Duplex, PassThrough, Readable, Writable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -215,13 +216,30 @@ export class DatabaseBackupService {
     }
 
     return {
-      bin: `/usr/lib/postgresql/${databaseMajorVersion}/bin/${bin}`,
+      bin: this.resolvePostgresBin(bin, databaseMajorVersion),
       args,
       databaseUsername,
       databasePassword,
       databaseVersion,
       databaseMajorVersion,
     };
+  }
+
+  private resolvePostgresBin(bin: 'pg_dump' | 'pg_dumpall' | 'psql', majorVersion: number): string {
+    const candidates = [
+      process.env.POSTGRES_BIN_DIR ? path.join(process.env.POSTGRES_BIN_DIR, bin) : undefined,
+      `/usr/lib/postgresql/${majorVersion}/bin/${bin}`,
+      `/opt/homebrew/opt/postgresql@${majorVersion}/bin/${bin}`,
+      `/usr/local/opt/postgresql@${majorVersion}/bin/${bin}`,
+    ].filter((candidate): candidate is string => Boolean(candidate));
+
+    for (const candidate of candidates) {
+      if (existsSync(candidate)) {
+        return candidate;
+      }
+    }
+
+    return process.platform === 'darwin' ? bin : `/usr/lib/postgresql/${majorVersion}/bin/${bin}`;
   }
 
   async createDatabaseBackup(filenamePrefix: string = '', signal?: AbortSignal): Promise<string> {
@@ -275,7 +293,7 @@ export class DatabaseBackupService {
       return { command: 'pigz', args: ['--rsyncable', '--processes', processes.toString()] };
     }
 
-    return { command: 'gzip', args: ['--rsyncable'] };
+    return process.platform === 'darwin' ? { command: 'gzip', args: [] } : { command: 'gzip', args: ['--rsyncable'] };
   }
 
   async uploadBackup(file: Express.Multer.File): Promise<void> {
