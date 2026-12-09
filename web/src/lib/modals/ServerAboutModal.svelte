@@ -1,8 +1,9 @@
 <script lang="ts">
   import ServerAboutItem from '#lib/components/ServerAboutItem.svelte';
+  import BrandLogo from '#lib/components/shared-components/BrandLogo.svelte';
   import { locale } from '#lib/stores/preferences.store.ts';
   import { type ServerAboutResponseDto, type ServerVersionHistoryResponseDto } from '@immich/sdk';
-  import { Alert, Label, Modal, ModalBody } from '@immich/ui';
+  import { Alert, Label, Link, Modal, ModalBody } from '@immich/ui';
   import { DateTime } from 'luxon';
   import { t } from 'svelte-i18n';
 
@@ -13,10 +14,22 @@
   }
 
   let { onClose, info, versions }: Props = $props();
+
+  const sourceRepoUrl = $derived(info.repositoryUrl || 'https://github.com/mvulin11/immich');
 </script>
 
-<Modal title={$t('about')} {onClose}>
+<Modal title="About Mazzocchi Photos" {onClose}>
   <ModalBody>
+    <div class="mb-5 flex items-center gap-3.5 rounded-xl border bg-subtle/70 p-3.5">
+      <BrandLogo variant="icon" size="small" />
+      <div class="min-w-0">
+        <p class="font-serif text-lg/tight font-semibold text-dark">Mazzocchi Photos</p>
+        <p class="mt-0.5 text-xs text-muted">
+          Family Photo &amp; Video Archive &middot; Built on Immich {info.version}
+        </p>
+      </div>
+    </div>
+
     <div class="flex flex-col gap-4 sm:grid sm:grid-cols-2">
       {#if info.sourceRef === 'main' && info.repository === 'immich-app/immich'}
         <Alert color="warning" title={$t('main_branch_warning')} class="col-span-full" size="small" />
@@ -98,6 +111,11 @@
             </li>
           {/each}
         </ul>
+      </div>
+
+      <div class="col-span-full border-t pt-3 text-xs text-muted">
+        Licensed under GNU AGPL-3.0 &middot; Source code:
+        <Link href={sourceRepoUrl} class="text-xs text-primary">github.com/mvulin11/immich</Link>
       </div>
     </div>
   </ModalBody>

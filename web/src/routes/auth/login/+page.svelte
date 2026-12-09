@@ -153,14 +153,14 @@
   <div class="my-4 inline-flex w-full items-center justify-center">
     <hr class="my-4 h-px w-3/4 border-0 bg-gray-200 dark:bg-gray-600" />
     <span
-      class="absolute inset-s-1/2 -translate-x-1/2 bg-gray-50 px-3 font-medium text-gray-900 uppercase dark:bg-neutral-900 dark:text-white"
+      class="absolute inset-s-1/2 -translate-x-1/2 bg-light-50 px-3 font-medium text-dark uppercase dark:bg-light-100"
     >
       {$t('or')}
     </span>
   </div>
 {/snippet}
 
-<AuthPageLayout title={data.meta.title}>
+<AuthPageLayout title="Mazzocchi Photos" subtitle="Family Photo & Video Archive">
   <Stack gap={4}>
     {#if publicConfig.server.loginPageMessage}
       <Alert color="primary" class="mb-6">

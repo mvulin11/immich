@@ -20,7 +20,33 @@
 
 @theme {
   --font-sans: 'GoogleSans', sans-serif;
+  --font-serif: Georgia, 'Iowan Old Style', 'New York', serif;
   --font-mono: 'GoogleSansCode', monospace;
+
+  /* Warm editorial stone/espresso neutrals cohesive with Mazzocchi Family Archive */
+  --color-gray-50: #faf8f5;
+  --color-gray-100: #f3efe8;
+  --color-gray-200: #e7e1d7;
+  --color-gray-300: #d5cdc0;
+  --color-gray-400: #9f988d;
+  --color-gray-500: #696259;
+  --color-gray-600: #555048;
+  --color-gray-700: #3d3a34;
+  --color-gray-800: #262522;
+  --color-gray-900: #1c1b19;
+  --color-gray-950: #121210;
+
+  --color-neutral-50: #faf8f5;
+  --color-neutral-100: #f3efe8;
+  --color-neutral-200: #e7e1d7;
+  --color-neutral-300: #d5cdc0;
+  --color-neutral-400: #9f988d;
+  --color-neutral-500: #696259;
+  --color-neutral-600: #555048;
+  --color-neutral-700: #3d3a34;
+  --color-neutral-800: #262522;
+  --color-neutral-900: #1c1b19;
+  --color-neutral-950: #121210;
 
   --color-logo-red: #fa2921;
   --color-logo-pink: #ed79b5;
@@ -55,7 +81,7 @@
 }
 
 @utility immich-form-input {
-  @apply bg-gray-100 ring-1 ring-gray-200 transition outline-none focus-within:ring-primary focus-within:ring-1 disabled:cursor-not-allowed dark:bg-gray-800 dark:ring-neutral-900 dark:focus-within:ring-primary flex w-full items-center rounded-lg disabled:bg-gray-300 disabled:text-dark dark:disabled:bg-gray-900 dark:disabled:text-gray-200 flex-1 py-2.5 text-base px-4;
+  @apply bg-gray-100 ring-1 ring-gray-200 transition outline-none focus-within:ring-primary focus-within:ring-1 disabled:cursor-not-allowed dark:bg-gray-800 dark:ring-neutral-700 dark:focus-within:ring-primary flex w-full items-center rounded-lg disabled:bg-gray-300 disabled:text-dark dark:disabled:bg-gray-900 dark:disabled:text-gray-200 flex-1 py-2.5 text-base px-4;
 }
 
 @utility immich-form-label {
@@ -86,17 +112,108 @@
 }
 
 @layer base {
-  :root {
-    /* light */
-    --immich-primary: 66 80 175;
-    --immich-bg: 255 255 255;
-    --immich-fg: 0 0 0;
+  :root,
+  .light {
+    /* Mazzocchi Photos warm editorial light theme */
+    --immich-ui-primary-50: #fcf6ed;
+    --immich-ui-primary-100: #f9efe1;
+    --immich-ui-primary-200: #efd9b8;
+    --immich-ui-primary-300: #e1ba84;
+    --immich-ui-primary-400: #c48a3e;
+    --immich-ui-primary-500: #9a5b13;
+    --immich-ui-primary-600: #824b0e;
+    --immich-ui-primary-700: #693c0b;
+    --immich-ui-primary-800: #522e09;
+    --immich-ui-primary-900: #3e2307;
+    --immich-ui-primary-950: #271504;
 
-    /* dark */
-    --immich-dark-primary: 172 203 250;
-    --immich-dark-bg: 10 10 10;
-    --immich-dark-fg: 229 231 235;
-    --immich-dark-gray: 33 33 33;
+    --immich-ui-light-50: #ffffff;
+    --immich-ui-light-100: #f3efe8;
+    --immich-ui-light-200: #ebe5db;
+    --immich-ui-light-300: #e5dfd5;
+    --immich-ui-light-400: #cbc3b6;
+    --immich-ui-light-500: #9c9488;
+    --immich-ui-light-600: #6e675e;
+    --immich-ui-light-700: #524d46;
+    --immich-ui-light-800: #383530;
+    --immich-ui-light-900: #262421;
+    --immich-ui-light-950: #1e1c1a;
+
+    --immich-ui-dark-50: #1e1c1a;
+    --immich-ui-dark-100: #262421;
+    --immich-ui-dark-200: #383530;
+    --immich-ui-dark-300: #524d46;
+    --immich-ui-dark-400: #6e675e;
+    --immich-ui-dark-500: #9c9488;
+    --immich-ui-dark-600: #cbc3b6;
+    --immich-ui-dark-700: #e5dfd5;
+    --immich-ui-dark-800: #ebe5db;
+    --immich-ui-dark-900: #f3efe8;
+    --immich-ui-dark-950: #faf8f5;
+
+    --immich-ui-light: #faf8f5;
+    --immich-ui-dark: #1e1c1a;
+    --immich-ui-muted: #635d55;
+    --immich-ui-gray: #f1ede6;
+    --immich-ui-default-border: #e5dfd5;
+
+    /* Legacy RGB tokens */
+    --immich-primary: 154 91 19;
+    --immich-bg: 250 248 245;
+    --immich-fg: 30 28 26;
+    --immich-gray: 105 98 89;
+
+    /* dark legacy RGB tokens */
+    --immich-dark-primary: 230 168 92;
+    --immich-dark-bg: 18 18 16;
+    --immich-dark-fg: 242 239 233;
+    --immich-dark-gray: 28 27 25;
+  }
+
+  .dark {
+    /* Mazzocchi Photos warm editorial dark theme */
+    --immich-ui-primary-950: #fdf8ef;
+    --immich-ui-primary-900: #fbf0dd;
+    --immich-ui-primary-800: #f7dcb6;
+    --immich-ui-primary-700: #f2cb96;
+    --immich-ui-primary-600: #ecba78;
+    --immich-ui-primary-500: #e6a85c;
+    --immich-ui-primary-400: #9c723d;
+    --immich-ui-primary-300: #664c2c;
+    --immich-ui-primary-200: #453521;
+    --immich-ui-primary-100: #2e2418;
+    --immich-ui-primary-50: #261d12;
+
+    --immich-ui-light-50: #171614;
+    --immich-ui-light-100: #1c1b19;
+    --immich-ui-light-200: #262522;
+    --immich-ui-light-300: #36342f;
+    --immich-ui-light-400: #4e4a43;
+    --immich-ui-light-500: #6e6960;
+    --immich-ui-light-600: #948e83;
+    --immich-ui-light-700: #b7b1a6;
+    --immich-ui-light-800: #d6d0c5;
+    --immich-ui-light-900: #eae5dc;
+    --immich-ui-light-950: #f2efe9;
+
+    --immich-ui-dark-50: #f2efe9;
+    --immich-ui-dark-100: #eae5dc;
+    --immich-ui-dark-200: #d6d0c5;
+    --immich-ui-dark-300: #b7b1a6;
+    --immich-ui-dark-400: #948e83;
+    --immich-ui-dark-500: #6e6960;
+    --immich-ui-dark-600: #4e4a43;
+    --immich-ui-dark-700: #36342f;
+    --immich-ui-dark-800: #262522;
+    --immich-ui-dark-900: #1c1b19;
+    --immich-ui-dark-950: #121210;
+
+    --immich-ui-light: #121210;
+    --immich-ui-dark: #f2efe9;
+    --immich-ui-muted: #a9a297;
+    --immich-ui-gray: #22211e;
+    --immich-ui-default-border: #2f2d29;
+    --immich-gray: 169 162 151;
   }
 
   button:not(:disabled),
@@ -125,6 +242,7 @@
   :root {
     font-family: var(--font-sans);
     letter-spacing: 0.1px;
+    accent-color: var(--immich-ui-primary-500);
 
     /* Used by layouts to ensure proper spacing between navbar and content */
     --navbar-height: calc(4.5rem + 4px);

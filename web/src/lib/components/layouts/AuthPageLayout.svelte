@@ -1,42 +1,52 @@
 <script lang="ts">
-  import { Card, CardBody, CardHeader, Heading, Logo, VStack, immichLogo } from '@immich/ui';
+  import BrandLogo from '#lib/components/shared-components/BrandLogo.svelte';
+  import { Card, CardBody, CardHeader, Heading, VStack } from '@immich/ui';
   import type { Snippet } from 'svelte';
 
   interface Props {
     title?: string;
+    subtitle?: string;
     children?: Snippet;
     withHeader?: boolean;
     withBackdrop?: boolean;
   }
 
-  let { title, children, withHeader = true, withBackdrop = true }: Props = $props();
+  let { title, subtitle, children, withHeader = true, withBackdrop = true }: Props = $props();
 </script>
 
-<section class="relative isolate flex min-h-dvh min-w-dvw items-center justify-center">
+<section class="relative isolate flex min-h-dvh min-w-dvw items-center justify-center bg-light p-4">
   {#if withBackdrop}
-    <div class="absolute -z-10 flex size-full place-content-center place-items-center">
-      <img
-        src={immichLogo}
-        class="mx-auto mb-2 h-full max-w-(--breakpoint-md) overflow-hidden antialiased"
-        alt="Immich logo"
-      />
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
       <div
-        class="absolute inset-s-0 top-0 h-[99%] w-full bg-transparent backdrop-blur-[200px] dark:bg-immich-dark-bg/20"
+        class="absolute top-[-15%] left-1/2 h-136 w-184 -translate-x-1/2 rounded-full bg-primary/14 blur-[130px] dark:bg-primary/12"
+      ></div>
+      <div
+        class="absolute right-[-10%] bottom-[-18%] h-112 w-xl rounded-full bg-primary-300/20 blur-[120px] dark:bg-primary-200/18"
       ></div>
     </div>
   {/if}
 
-  <Card color="secondary" class="m-2 w-full max-w-xl border">
+  <Card
+    color="secondary"
+    class="m-2 w-full max-w-md border border-light-300 bg-light-50 shadow-xl dark:border-light-200 dark:bg-light-100"
+  >
     {#if withHeader}
-      <CardHeader class="mt-6">
-        <VStack>
-          <Logo variant="icon" size="giant" />
-          <Heading size="large" class="font-semibold" color="primary" tag="h1">{title}</Heading>
+      <CardHeader class="mt-6 pb-2">
+        <VStack gap={2} class="text-center">
+          <BrandLogo variant="icon" size="giant" class="mb-1" />
+          {#if title}
+            <Heading size="large" class="font-serif text-3xl font-semibold tracking-tight text-dark" tag="h1">
+              {title}
+            </Heading>
+          {/if}
+          {#if subtitle}
+            <p class="text-sm font-medium tracking-wide text-muted">{subtitle}</p>
+          {/if}
         </VStack>
       </CardHeader>
     {/if}
 
-    <CardBody class="p-8">
+    <CardBody class="p-8 pt-6">
       {@render children?.()}
     </CardBody>
   </Card>

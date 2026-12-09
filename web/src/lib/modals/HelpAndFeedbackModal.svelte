@@ -43,6 +43,15 @@
       </Stack>
     {/if}
 
+    <Heading size="tiny">Mazzocchi Photos (AGPL-3.0)</Heading>
+    <Stack class="my-4">
+      {@render link(
+        info.repositoryUrl || 'https://github.com/mvulin11/immich',
+        mdiGithub,
+        'Mazzocchi Photos Source (mvulin11/immich)',
+      )}
+    </Stack>
+
     <Heading size="tiny">{$t('official_immich_resources')}</Heading>
     <Text>
       <FormatMessage key="support_ensure_latest">

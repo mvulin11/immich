@@ -1,4 +1,9 @@
 <script lang="ts">
+  import mazzocchiIcon from '#lib/assets/brand/mazzocchi-icon.svg';
+  import mazzocchiInlineDark from '#lib/assets/brand/mazzocchi-inline-dark.svg';
+  import mazzocchiInlineLight from '#lib/assets/brand/mazzocchi-inline-light.svg';
+  import mazzocchiStackedDark from '#lib/assets/brand/mazzocchi-stacked-dark.svg';
+  import mazzocchiStackedLight from '#lib/assets/brand/mazzocchi-stacked-light.svg';
   import { getPagesProvider, getSettingsProvider } from '#lib/commands.ts';
   import OnEvents from '#lib/components/OnEvents.svelte';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
@@ -17,11 +22,11 @@
     CommandPaletteProvider,
     MOBILE_APP_COMMANDS,
     OTHER_SITE_COMMANDS,
-    PROJECT_SUPPORT_COMMANDS,
     SOCIAL_COMMANDS,
     ScreencastOverlay,
     TooltipProvider,
     defaultProvider,
+    logoManager,
     modalManager,
     setLocale,
     setTranslations,
@@ -40,7 +45,15 @@
   import ErrorLayout from './ErrorLayout.svelte';
   import NavigationLoadingBar from './NavigationLoadingBar.svelte';
   import UploadPanel from './UploadPanel.svelte';
-  import VersionAnnouncement from './VersionAnnouncement.svelte';
+
+  logoManager.setLogo({
+    stacked: { light: mazzocchiStackedLight, dark: mazzocchiStackedDark },
+    unstacked: { light: mazzocchiInlineLight, dark: mazzocchiInlineDark },
+    stacked_futo: { light: mazzocchiStackedLight, dark: mazzocchiStackedDark },
+    icon: mazzocchiIcon,
+  });
+
+  const filteredSiteCommands = OTHER_SITE_COMMANDS.filter((command) => command.title !== 'Buy Immich');
 
   interface Props {
     children?: Snippet;
@@ -209,13 +222,15 @@
 
 <OnEvents {onWebsocketConnect} />
 
-<VersionAnnouncement />
-
 <svelte:head>
-  <title>{page.data.meta?.title || 'Web'} - Immich</title>
+  <title>
+    {page.data.meta?.title && page.data.meta.title !== 'Mazzocchi Photos'
+      ? `${page.data.meta.title} - Mazzocchi Photos`
+      : 'Mazzocchi Photos'}
+  </title>
   <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
-  <meta name="theme-color" content="white" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="black" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
 </svelte:head>
 
 <QueryClientProvider client={queryClient}>
@@ -239,10 +254,9 @@
         getPagesProvider($t),
         getSettingsProvider($t),
         defaultProvider({ name: $t('documentation'), types: ['doc', 'documentation'], actions: CORE_PAGE_COMMANDS }),
-        defaultProvider({ name: $t('support'), actions: PROJECT_SUPPORT_COMMANDS }),
         defaultProvider({ name: 'Socials', types: ['social', 'socials'], actions: SOCIAL_COMMANDS }),
         defaultProvider({ name: $t('mobile_app'), actions: MOBILE_APP_COMMANDS }),
-        defaultProvider({ name: 'Sites', types: ['site', 'sites'], actions: OTHER_SITE_COMMANDS }),
+        defaultProvider({ name: 'Sites', types: ['site', 'sites'], actions: filteredSiteCommands }),
       ]}
     />
   </TooltipProvider>
